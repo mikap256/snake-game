@@ -8,19 +8,21 @@ checklist
 - [x] food                                (main game finished)
 - [x] growth
 - [x] collisions & reset
-- [ ] score
-  - [ ] add `score = 0` variable
-  - [ ] increment score when eating an apple
-  - [ ] reset score to `0` on collision
-- [ ] high score
-  - [ ] add `high_score = 0` variable
-  - [ ] load from `highscore.txt` on startup (with `try/except` fallback)
-  - [ ] update and save to `highscore.txt` when beaten
+- [x] score
+  - [x] add `score = 0` variable
+  - [x] increment score when eating an apple
+  - [x] reset score to `0` on collision
+- [x] high score
+  - [x] add `high_score = 0` variable
+  - [x] load from `highscore.txt` on startup (with `try/except` fallback)
+  - [x] update and save to `highscore.txt` when beaten
+- [x] difficulty modes
+  - [x] create config dictionary for Easy / Medium / Hard (`delay` and speed step)
+  - [x] add keybinds (`1`, `2`, `3`) or start menu to select mode
+- [x] output score and highscore
 
-extra
-- [ ] difficulty modes
-  - [ ] create config dictionary for Easy / Medium / Hard (`delay` and speed step)
-  - [ ] add keybinds (`1`, `2`, `3`) or start menu to select mode
+extra??
+
 - [ ] gui
   - [ ] add dedicated `pen` turtle for top Score / High Score bar
   - [ ] draw visible border around playfield
