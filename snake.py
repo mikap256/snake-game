@@ -94,8 +94,6 @@ while True:
          new_segment.penup()
          segments.append(new_segment)
 
-
-
     move()
 
     time.sleep(delay)
