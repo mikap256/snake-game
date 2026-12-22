@@ -17,17 +17,16 @@ checklist
   - [x] load from `highscore.txt` on startup (with `try/except` fallback)
   - [x] update and save to `highscore.txt` when beaten
 - [x] difficulty modes
-  - [x] create config dictionary for Easy / Medium / Hard (`delay` and speed step)
+  - [x] create config dictionary that stores modes
   - [x] add keybinds (`1`, `2`, `3`) or start menu to select mode
 - [x] output score and highscore
 
 extra??
 
 - [ ] gui
-  - [ ] add dedicated `pen` turtle for top Score / High Score bar
   - [ ] draw visible border around playfield
-  - [ ] add Start / Pause / Game Over text overlays
+  - [ ] add text overlays
 - [ ] sound effects
-  - [ ] add `winsound` eat-apple blip
+  - [ ] add sounds when apple is eaten
   - [ ] add game-over sound effect
-  - [ ] (optional) add mute toggle
+  - [ ] toggle mute
