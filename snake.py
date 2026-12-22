@@ -31,26 +31,20 @@ segments = []
 
 
 
-
-
-
-
-
-
 def go_up():
-      snakehead.direction = "up"
+      if snakehead.direction != "down":
+             snakehead.direction = "up"
 
 def go_down():
-      snakehead.direction = "down"
+       if snakehead.direction != "up":
+            snakehead.direction = "down"
 
 def go_left():
-      snakehead.direction = "left"
-
+       if snakehead.direction != "right":
+            snakehead.direction = "left"
 def go_right():
-      snakehead.direction = "right"
-
-
-
+       if snakehead.direction != "left":
+            snakehead.direction = "right"
 
 
 def move():
@@ -80,12 +74,32 @@ window.onkeypress(go_right, "d")
 while True:
     window.update()
 
+    if snakehead.xcor() > 390 or snakehead.xcor() < -390 or snakehead.ycor() > 390 or snakehead.ycor() < -390:
+         time.sleep(1)
+         snakehead.goto(0, 0)
+         snakehead.direction= "stop"
+         for segment in segments:
+              segment.goto(1000, 1000)
+         segments.clear()
+         delay = 0.1
+
+        
+
+
+
+
+
+
+
+
+
+
     if snakehead.distance(apple) < 20:
          applexcor = random.randint(-390, 390)
          appleycor = random.randint(-390, 390)
          apple.goto(applexcor, appleycor)
-         while delay > 0.05:
-            delay = delay - 0.05
+         delay = max(0.05, delay - 0.005)
+
 
          new_segment = turtle.Turtle()
          new_segment.speed(0)
@@ -94,7 +108,32 @@ while True:
          new_segment.penup()
          segments.append(new_segment)
 
+    for i in range(len(segments) -1, 0, -1):
+         x = segments[i - 1].xcor()
+         y = segments[i - 1].ycor()
+         segments[i].goto(x, y)
+
+    if len(segments) > 0:
+         x = snakehead.xcor()
+         y = snakehead.ycor()
+         segments[0].goto(x, y)
+
     move()
+
+    for segment in segments:
+         if segment.distance(snakehead) < 20:
+              time.sleep(1)
+              snakehead.direction = "stop"
+              snakehead.goto(0, 0)
+
+              for segment in segments:
+                 segment.goto(1000, 1000)
+              segments.clear()
+              delay = 0.1
+                        
+              
+
+
 
     time.sleep(delay)
 
