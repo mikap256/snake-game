@@ -1,5 +1,5 @@
 # snake-game
-making a snake game using the turtle library
+making snake game using the turtle library
 
 
 checklist
